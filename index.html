@@ -2001,6 +2001,106 @@
     font-size: 11.5px;
     color: rgba(212,174,110,0.68);
   }
+
+  /* PG 심사 필수 사업자 정보 푸터 (고요한 다크 한지 톤 유지) */
+  #pgFooter {
+    position: relative;
+    z-index: 2;
+    background: #0b0907;
+    border-top: 1px solid rgba(200, 164, 100, 0.16);
+    padding: 20px 18px 28px;
+    color: rgba(232, 221, 200, 0.58);
+    font-size: 11px;
+    line-height: 1.65;
+    text-align: center;
+  }
+  #pgFooter .pg-brand {
+    color: rgba(226, 194, 133, 0.85);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  #pgFooter .pg-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 10px 0 12px;
+    flex-wrap: wrap;
+  }
+  #pgFooter .pg-links button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: rgba(232, 221, 200, 0.78);
+    font-size: 11px;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  #pgFooter .pg-info {
+    max-width: 440px;
+    margin: 0 auto;
+    word-break: keep-all;
+  }
+  #pgFooter .pg-copy {
+    margin-top: 10px;
+    font-size: 10px;
+    color: rgba(232, 221, 200, 0.36);
+  }
+  .pg-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(8, 6, 5, 0.82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .pg-modal.open { display: flex; }
+  .pg-modal-box {
+    width: 100%;
+    max-width: 420px;
+    max-height: 82dvh;
+    overflow-y: auto;
+    background: #171310;
+    border: 1px solid rgba(200, 164, 100, 0.35);
+    border-radius: 14px;
+    padding: 20px 18px;
+    color: #e9dec8;
+    font-size: 12.5px;
+    line-height: 1.7;
+    text-align: left;
+  }
+  .pg-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(200, 164, 100, 0.18);
+  }
+  .pg-modal-head h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #e2c285;
+  }
+  .pg-modal-close {
+    background: none;
+    border: 1px solid rgba(200, 164, 100, 0.3);
+    color: #e9dec8;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pg-modal-box h4 {
+    margin: 12px 0 4px;
+    font-size: 13px;
+    color: #d8b572;
+  }
+  .pg-modal-box p { margin: 0 0 8px; }
+
 </style>
   <link rel="preload" as="image" href="monk-greet.webp">
   <link rel="preload" as="image" href="monk-ambient.webp">
@@ -3851,5 +3951,88 @@ window.Myeongri = (() => {
   });
 })();
 </script>
+
+<footer id="pgFooter" aria-label="사업자 정보 및 약관">
+  <div class="pg-brand">운현사 · 2027 정미년 명리록 (디지털 콘텐츠)</div>
+  <div class="pg-links">
+    <button type="button" data-pg-modal="terms">이용약관</button>
+    <button type="button" data-pg-modal="privacy">개인정보처리방침</button>
+    <button type="button" data-pg-modal="refund">제공기간 · 환불정책</button>
+  </div>
+  <div class="pg-info">
+    상호: 헤이제이 · 대표자: 김혜정 · 사업자등록번호: 428-78-00473<br>
+    사업장 주소: 경기도 안양시 동안구 매곡로 23, 평촌 엘프라우드 105동 801호<br>
+    고객문의: 010-2625-1080 · khjhj1080@gmail.com
+  </div>
+  <div class="pg-copy">© 2026 헤이제이 (UNHSA). All rights reserved.</div>
+</footer>
+
+<div class="pg-modal" id="pgModal" role="dialog" aria-modal="true" aria-labelledby="pgModalTitle">
+  <div class="pg-modal-box">
+    <div class="pg-modal-head">
+      <h3 id="pgModalTitle">안내</h3>
+      <button type="button" class="pg-modal-close" id="pgModalClose">닫기</button>
+    </div>
+    <div id="pgModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const PG_DOCS = {
+    terms: {
+      title: '이용약관',
+      body: `
+        <h4>제1조 (목적)</h4>
+        <p>본 약관은 헤이제이(이하 "회사")가 제공하는 온라인 디지털 명리 리포트 서비스 '운현사 · 2027 정미년 명리록'(이하 "서비스")의 이용 조건 및 절차를 규정합니다.</p>
+        <h4>제2조 (서비스 내용)</h4>
+        <p>회사는 이용자가 입력한 이름, 생년월일시, 성별 정보를 바탕으로 명리학 기반 디지털 리포트 및 이미지 저장 기능을 제공합니다. 본 서비스는 자기성찰 및 참고용 디지털 콘텐츠이며, 의료·법률·투자 등의 전문적 조언을 대체하지 않습니다.</p>
+        <h4>제3조 (결제 및 제공)</h4>
+        <p>유료 디지털 콘텐츠(정미년 명리록 10장 등)는 결제 완료 즉시 웹 화면을 통해 제공됩니다.</p>
+        <h4>제4조 (문의)</h4>
+        <p>상호: 헤이제이 / 대표: 김혜정 / 연락처: 010-2625-1080 / 이메일: khjhj1080@gmail.com</p>
+      `
+    },
+    privacy: {
+      title: '개인정보처리방침',
+      body: `
+        <h4>1. 수집·처리 항목 및 목적</h4>
+        <p>운현사 서비스는 입력하신 이름, 생년월일시, 성별, 고민 내용을 명리 리포트 계산 목적으로만 사용하며, 별도 회원 가입 없이 이용자 기기의 브라우저 안에서 계산됩니다.</p>
+        <h4>2. 보관 및 파기</h4>
+        <p>입력 값은 이용자 브라우저(로컬 저장소)에만 임시 보관되며, 브라우저 데이터 삭제 시 즉시 파기됩니다. 결제 진행 시 필요한 최소 정보는 전자상거래법 등 관계 법령에 따라 결제대행사(PG) 및 회사가 법정 기간 동안 보관 후 파기합니다.</p>
+        <h4>3. 개인정보 보호책임자</h4>
+        <p>성명: 김혜정 (헤이제이 대표)<br>연락처: 010-2625-1080 / 이메일: khjhj1080@gmail.com</p>
+      `
+    },
+    refund: {
+      title: '디지털 콘텐츠 제공기간 · 환불정책',
+      body: `
+        <h4>제공 방식 및 기간</h4>
+        <p>본 서비스는 실물 배송이 없는 비실물 디지털 콘텐츠로, 결제 완료 즉시 화면에서 열람 및 이미지 저장이 가능합니다. 결제 직후 해당 기기에서 즉시 이용하실 수 있습니다.</p>
+        <h4>청약철회 및 환불 기준</h4>
+        <p>전자상거래법 제17조 제2항 제5호에 따라, 디지털 콘텐츠의 열람·제공이 개시된 이후에는 단순 변심에 의한 청약철회가 제한될 수 있습니다.</p>
+        <p>다만, 콘텐츠 열람 전 취소 요청 또는 시스템 오류·중복 결제 등으로 정상적인 제공이 이루어지지 않은 경우에는 영업일 기준 3일 이내 전액 환불해 드립니다.</p>
+        <h4>환불 접수처</h4>
+        <p>이메일: khjhj1080@gmail.com / 연락처: 010-2625-1080 (평일 10:00~18:00)</p>
+      `
+    }
+  };
+  const modal = document.getElementById('pgModal');
+  const titleEl = document.getElementById('pgModalTitle');
+  const bodyEl = document.getElementById('pgModalBody');
+  document.querySelectorAll('[data-pg-modal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const doc = PG_DOCS[btn.getAttribute('data-pg-modal')];
+      if (!doc) return;
+      titleEl.textContent = doc.title;
+      bodyEl.innerHTML = doc.body;
+      modal.classList.add('open');
+    });
+  });
+  document.getElementById('pgModalClose')?.addEventListener('click', () => modal.classList.remove('open'));
+  modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+})();
+</script>
+
 </body>
 </html>
